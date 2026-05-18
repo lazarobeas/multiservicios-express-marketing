@@ -6,20 +6,33 @@ import { Send } from "lucide-react";
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
 
+  const [submitting, setSubmitting] = useState(false);
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     const formData = new FormData(form);
+    setSubmitting(true);
 
     try {
-      await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         body: formData,
       });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || "Submission failed");
+      }
       setSubmitted(true);
       form.reset();
-    } catch {
-      alert("Error al enviar el formulario. Intenta de nuevo.");
+    } catch (err) {
+      alert(
+        `Error al enviar el formulario. ${
+          err instanceof Error ? err.message : "Intenta de nuevo."
+        }`
+      );
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -47,7 +60,7 @@ export default function ContactForm() {
       <input
         type="hidden"
         name="access_key"
-        value="TU_ACCESS_KEY_AQUI"
+        value={process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? ""}
       />
       <input type="hidden" name="subject" value="Nuevo mensaje de contacto - Multiservicios Express" />
       <input type="checkbox" name="botcheck" className="hidden" />
@@ -122,10 +135,11 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
+        disabled={submitting}
+        className="flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover disabled:opacity-60 disabled:cursor-not-allowed"
       >
         <Send className="h-4 w-4" />
-        Enviar Mensaje
+        {submitting ? "Enviando..." : "Enviar Mensaje"}
       </button>
     </form>
   );

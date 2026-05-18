@@ -13,17 +13,17 @@ const contactInfo = [
   {
     icon: MapPin,
     title: "Dirección",
-    lines: ["Blvd. Hidalgo #1234, Col. Industrial", "Reynosa, Tamaulipas, CP 88730"],
+    lines: ["Brecha 101 S/N Ejido El Guerreño", "Reynosa, Tamaulipas, CP 88730"],
   },
   {
     icon: Phone,
     title: "Teléfono",
-    lines: ["+52 (899) 123-4567", "+52 (899) 765-4321"],
+    lines: ["+52 (899) 925-2262", "+1 (956) 566-3426"],
   },
   {
     icon: Mail,
     title: "Correo Electrónico",
-    lines: ["contacto@multiserviciosexpress.com", "ventas@multiserviciosexpress.com"],
+    lines: ["trafico@multiserviciosexpress.com.mx", "soporteadmin@multiserviciosexpress.com.mx"],
   },
   {
     icon: Clock,

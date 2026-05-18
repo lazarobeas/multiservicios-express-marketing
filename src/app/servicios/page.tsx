@@ -17,13 +17,13 @@ import {
 export const metadata: Metadata = {
   title: "Servicios | Multiservicios Express del Noreste",
   description:
-    "Conoce nuestros servicios de transporte: exportaciones, viajes domésticos, rutas door to door, movimientos locales, renta de unidades y plataformas.",
+    "Conoce nuestros servicios de transporte: importaciones, exportaciones, viajes domésticos, rutas door to door, movimientos locales, renta de unidades y plataformas.",
 };
 
 const transportServices = [
   {
     icon: Globe,
-    title: "Exportaciones",
+    title: "Importaciones o Exportaciones",
     description:
       "Transporte internacional de carga con cumplimiento aduanal completo. Gestionamos toda la documentación necesaria para que tu mercancía cruce fronteras sin contratiempos. Experiencia en rutas México-EUA y conexiones globales.",
     image: "/images/camion-traveling.jpg",
@@ -31,7 +31,7 @@ const transportServices = [
   },
   {
     icon: Truck,
-    title: "Viajes Domésticos",
+    title: "Viajes Nacionales",
     description:
       "Cobertura nacional con rutas optimizadas. Desde envíos de carga completa (FTL) hasta consolidados, cubrimos las principales ciudades y corredores industriales de México con tiempos de tránsito competitivos.",
     image: "/images/2-foraneos.jpg",

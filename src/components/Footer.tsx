@@ -21,7 +21,7 @@ export default function Footer() {
             </h3>
             <p className="mb-4 text-sm leading-relaxed text-blue-200">
               Más de 25 años brindando soluciones logísticas confiables en México
-              y el extranjero. Certificados OEA y C-TPAT. Tu carga, nuestra prioridad.
+              y el extranjero. Certificados C-TPAT y OEA. Tu carga, nuestra prioridad.
             </p>
             <div className="flex items-start gap-2 text-sm text-blue-200">
               <MapPin className="mt-0.5 h-4 w-4 flex-shrink-0" />
@@ -52,18 +52,18 @@ export default function Footer() {
             <ul className="space-y-3">
               <li className="flex items-center gap-2 text-sm text-blue-200">
                 <Phone className="h-4 w-4 flex-shrink-0" />
-                <span>+52 (899) 123-4567</span>
+                <span>+52 (899) 925-2262</span>
               </li>
               <li className="flex items-center gap-2 text-sm text-blue-200">
                 <Mail className="h-4 w-4 flex-shrink-0" />
-                <span>contacto@multiserviciosexpress.com</span>
+                <span>trafico@multiserviciosexpress.com.mx</span>
               </li>
               <li className="flex items-start gap-2 text-sm text-blue-200">
                 <MapPin className="mt-0.5 h-4 w-4 flex-shrink-0" />
                 <span>
-                  Blvd. Hidalgo #1234, Col. Industrial
+                  Brecha 101 S/N Ejido El Guerreño
                   <br />
-                  Reynosa, Tamaulipas, CP 88730
+                  Reynosa, Tamaulipas, CP 88780
                 </span>
               </li>
             </ul>

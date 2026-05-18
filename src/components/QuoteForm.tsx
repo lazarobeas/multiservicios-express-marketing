@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Send } from "lucide-react";
 
 const serviceOptions = [
-  "Exportaciones",
+  "Importacions y Exportaciones",
   "Viajes Domésticos",
   "Rutas Door to Door",
   "Movimientos Locales",
@@ -16,21 +16,33 @@ const serviceOptions = [
 
 export default function QuoteForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     const formData = new FormData(form);
+    setSubmitting(true);
 
     try {
-      await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         body: formData,
       });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || "Submission failed");
+      }
       setSubmitted(true);
       form.reset();
-    } catch {
-      alert("Error al enviar la solicitud. Intenta de nuevo.");
+    } catch (err) {
+      alert(
+        `Error al enviar la solicitud. ${
+          err instanceof Error ? err.message : "Intenta de nuevo."
+        }`
+      );
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -58,7 +70,7 @@ export default function QuoteForm() {
       <input
         type="hidden"
         name="access_key"
-        value="TU_ACCESS_KEY_AQUI"
+        value={process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? ""}
       />
       <input type="hidden" name="subject" value="Nueva solicitud de cotización - Multiservicios Express" />
       <input type="checkbox" name="botcheck" className="hidden" />
@@ -117,7 +129,7 @@ export default function QuoteForm() {
             name="phone"
             required
             className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm text-dark-text transition-colors focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none"
-            placeholder="+52 (899) 123-4567"
+            placeholder="+52 (899) 925-2262"
           />
         </div>
       </div>
@@ -224,10 +236,11 @@ export default function QuoteForm() {
 
       <button
         type="submit"
-        className="flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
+        disabled={submitting}
+        className="flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover disabled:opacity-60 disabled:cursor-not-allowed"
       >
         <Send className="h-4 w-4" />
-        Solicitar Cotización
+        {submitting ? "Enviando..." : "Solicitar Cotización"}
       </button>
     </form>
   );

@@ -19,7 +19,7 @@ import {
 export const metadata: Metadata = {
   title: "Multiservicios Express del Noreste | Logística y Transporte",
   description:
-    "Más de 25 años de experiencia en soluciones logísticas y transporte de carga. Certificados OEA y C-TPAT. Exportaciones, viajes domésticos, rutas door to door y movimientos locales desde Reynosa, México.",
+    "Más de 25 años de experiencia en soluciones logísticas y transporte de carga. Certificados C-TPAT y OEA. Importaciones, exportaciones, viajes nacionales, rutas door to door y movimientos locales desde Reynosa, México.",
 };
 
 const stats = [
@@ -32,13 +32,13 @@ const stats = [
 const services = [
   {
     icon: Globe,
-    title: "Exportaciones",
+    title: "Importes y Exportaciones",
     description:
       "Transporte de carga internacional con documentación completa y cumplimiento aduanal. Conectamos México con el mundo.",
   },
   {
     icon: Truck,
-    title: "Viajes Domésticos",
+    title: "Viajes Nacionales",
     description:
       "Cobertura nacional puerta a puerta. Rutas optimizadas para entregas eficientes en todo México.",
   },
@@ -57,7 +57,7 @@ const services = [
 ];
 
 const whyUs = [
-  "Certificados OEA y C-TPAT — máxima seguridad en comercio internacional",
+  "Certificados C-TPAT y OEA — máxima seguridad en comercio internacional",
   "Tecnología de rastreo GPS en tiempo real en toda nuestra flota",
   "Más de 25 años de experiencia en logística y transporte",
   "Flota propia moderna y en constante renovación",
@@ -109,20 +109,20 @@ export default function Home() {
           <div className="flex flex-col items-center justify-center gap-6 sm:flex-row sm:gap-12">
             <div className="flex items-center gap-4 rounded-xl bg-white px-8 py-5 shadow-sm">
               <div className="flex h-14 w-14 items-center justify-center rounded-full bg-accent">
-                <BadgeCheck className="h-7 w-7 text-white" />
-              </div>
-              <div>
-                <p className="text-lg font-bold text-dark-text">OEA</p>
-                <p className="text-sm text-muted">Operador Económico Autorizado</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-4 rounded-xl bg-white px-8 py-5 shadow-sm">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-accent">
                 <Shield className="h-7 w-7 text-white" />
               </div>
               <div>
                 <p className="text-lg font-bold text-dark-text">C-TPAT</p>
                 <p className="text-sm text-muted">Customs-Trade Partnership Against Terrorism</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-4 rounded-xl bg-white px-8 py-5 shadow-sm">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-accent">
+                <BadgeCheck className="h-7 w-7 text-white" />
+              </div>
+              <div>
+                <p className="text-lg font-bold text-dark-text">OEA</p>
+                <p className="text-sm text-muted">Operador Económico Autorizado</p>
               </div>
             </div>
           </div>

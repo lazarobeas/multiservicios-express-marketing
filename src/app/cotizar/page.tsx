@@ -6,7 +6,7 @@ import { CheckCircle, Clock, Shield, FileText } from "lucide-react";
 export const metadata: Metadata = {
   title: "Cotizar | Multiservicios Express del Noreste",
   description:
-    "Solicita una cotización sin compromiso para transporte de carga. Exportaciones, viajes domésticos, rutas door to door y más.",
+    "Solicita una cotización sin compromiso para transporte de carga. Importaciones o exportaciones, viajes domésticos, rutas door to door y más.",
 };
 
 const benefits = [
@@ -90,10 +90,10 @@ export default function CotizarPage() {
                     ¿Prefieres hablar directamente?
                   </p>
                   <p className="mt-1 text-lg font-bold text-white">
-                    +52 (899) 123-4567
+                    +52 (899) 925-2262
                   </p>
                   <p className="mt-1 text-xs text-blue-300">
-                    Lun - Vie: 8:00 AM - 6:00 PM
+                    Lun - Dom: 8:00 AM - 6:00 PM
                   </p>
                 </div>
               </div>
